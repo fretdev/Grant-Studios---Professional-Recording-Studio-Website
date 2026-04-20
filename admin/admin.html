@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Grant Studios | Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+
+<!-- LOGIN SECTION -->
+<div id="loginSection" class="login-section">
+    <div class="login-card">
+        <img src="/assets/logo.jpeg" alt="Grant Studios" class="login-logo" onerror="this.src='https://placehold.co/80x80?text=GS'">
+        <h2>Admin Access</h2>
+        <p>Secure dashboard · Studio management</p>
+        <form id="adminLoginForm">
+            <div class="input-group">
+                <label><i class="fas fa-lock"></i> Password</label>
+                <input type="password" id="adminPassword" placeholder="Enter password" autocomplete="off" required>
+            </div>
+            <button type="submit" class="btn btn-login">Login to Dashboard</button>
+            <div id="loginErrorMessage" class="error-message" style="display: none;"></div>
+        </form>
+    </div>
+</div>
+
+<!-- DASHBOARD SECTION -->
+<div id="dashboardContainer" class="dashboard-container">
+    <nav class="admin-nav">
+        <div class="container nav-inner">
+            <div class="logo">
+                <img src="/assets/logo.jpeg" alt="Grant Studios" onerror="this.src='https://placehold.co/44x44?text=GS'">
+                <span>Grant Studios <span style="color: var(--accent);">Admin</span></span>
+            </div>
+            <div class="nav-actions">
+                <a href="#" id="viewSiteBtn" class="btn btn-outline"><i class="fas fa-external-link-alt"></i> Live Site</a>
+                <button id="logoutAdminBtn" class="btn btn-outline"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="dashboard-content">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1><i class="fas fa-chart-line"></i> Dashboard Overview</h1>
+                <p>Monitor bookings, Formspree integration & WhatsApp alerts</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                    <div class="stat-number">Formspree</div>
+                    <div class="stat-label">Integration Active</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="stat-number">Email</div>
+                    <div class="stat-label">Notifications</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fab fa-whatsapp"></i></div>
+                    <div class="stat-number">WhatsApp</div>
+                    <div class="stat-label">Instant Alerts</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div class="stat-number">Secure</div>
+                    <div class="stat-label">Session Active</div>
+                </div>
+            </div>
+            
+            <div class="bookings-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-check-circle"></i> Booking System Status</h2>
+                </div>
+                <div id="integrationStatus" class="integration-content"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/admin/admin.js"></script>
+</body>
+</html>
