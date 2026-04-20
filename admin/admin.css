@@ -1,7 +1,4 @@
-/* ============================================
-   GRANT STUDIOS ADMIN DASHBOARD STYLES
-   Buttons properly aligned - Clean, modern, professional
-   ============================================ */
+
 
 :root {
     --bg: #070707;
@@ -10,8 +7,7 @@
     --text: #f3f3f3;
     --muted: #a3a3a3;
     --white: #ffffff;
-    --silver: #b8b8b8;
-    --accent: #00d4ff;
+    --silver: #c0c0c0;
     --gold: #ffd700;
     --font-primary: 'Montserrat', sans-serif;
     --font-secondary: 'Inter', sans-serif;
@@ -41,11 +37,8 @@ body {
     padding: 0 2rem;
 }
 
-/* ============================================
-   BUTTONS - Clean, aligned, professional
-   ============================================ */
 
-/* Base button styles */
+
 .btn {
     display: inline-flex;
     align-items: center;
@@ -54,56 +47,68 @@ body {
     font-family: var(--font-primary);
     font-weight: 500;
     border: none;
-    border-radius: 10px;
+    border-radius: 40px;
     cursor: pointer;
-    transition: var(--transition);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     font-size: 0.85rem;
     padding: 0.75rem 1.5rem;
     letter-spacing: 0.3px;
     white-space: nowrap;
+    position: relative;
+    overflow: hidden;
 }
 
-/* Login button - Clean accent color */
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
 .btn-login {
-    background: var(--accent);
+    background: var(--white);
     color: var(--bg);
     width: 100%;
     font-weight: 600;
     font-size: 0.9rem;
     padding: 0.9rem 1.5rem;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0,212,255,0.2);
+    border-radius: 40px;
+    box-shadow: 0 2px 8px rgba(255,255,255,0.15);
 }
 
 .btn-login:hover {
-    background: #00c4e8;
+    background: var(--gold);
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0,212,255,0.3);
+    box-shadow: 0 6px 20px rgba(255,215,0,0.3);
 }
 
-.btn-login:active {
-    transform: translateY(0);
-}
-
-/* Outline buttons for nav actions */
 .btn-outline {
     background: transparent;
-    border: 1px solid rgba(255,255,255,0.2);
+    border: 1px solid var(--silver);
     color: var(--white);
     padding: 0.6rem 1.2rem;
     font-size: 0.8rem;
-    border-radius: 8px;
+    border-radius: 40px;
 }
 
 .btn-outline:hover {
     background: rgba(255,255,255,0.08);
-    border-color: var(--accent);
-    transform: translateY(-1px);
+    border-color: var(--gold);
+    transform: translateY(-2px);
 }
 
-/* ============================================
-   ACTION BUTTONS - PERFECTLY ALIGNED
-   ============================================ */
+
 
 .action-buttons {
     display: flex;
@@ -121,44 +126,61 @@ body {
     justify-content: center;
     gap: 0.6rem;
     padding: 0.7rem 1.6rem;
-    border-radius: 10px;
+    border-radius: 40px;
     font-size: 0.85rem;
     font-weight: 500;
     font-family: var(--font-primary);
     cursor: pointer;
-    transition: all 0.25s ease;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     text-decoration: none;
     background: rgba(255,255,255,0.05);
     color: var(--white);
     border: 1px solid rgba(255,255,255,0.1);
     min-width: 160px;
     white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+}
+
+.action-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.action-btn:hover::before {
+    left: 100%;
 }
 
 .action-btn i {
     font-size: 1rem;
-    transition: transform 0.2s ease;
+    transition: transform 0.3s ease;
 }
 
 .action-btn:hover {
-    transform: translateY(-2px);
+    transform: translateY(-3px);
 }
 
 .action-btn:hover i {
-    transform: scale(1.05);
+    transform: scale(1.1) rotate(5deg);
 }
 
-/* Specific action button variants */
 .action-btn-primary {
-    background: rgba(0,212,255,0.12);
-    border: 1px solid rgba(0,212,255,0.25);
-    color: var(--accent);
+    background: rgba(255,255,255,0.08);
+    border: 1px solid var(--silver);
+    color: var(--white);
 }
 
 .action-btn-primary:hover {
-    background: rgba(0,212,255,0.2);
-    border-color: var(--accent);
-    box-shadow: 0 4px 12px rgba(0,212,255,0.15);
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--bg);
+    box-shadow: 0 4px 15px rgba(255,215,0,0.2);
 }
 
 .action-btn-whatsapp {
@@ -170,24 +192,23 @@ body {
 .action-btn-whatsapp:hover {
     background: rgba(37,211,102,0.2);
     border-color: #25d366;
-    box-shadow: 0 4px 12px rgba(37,211,102,0.15);
+    box-shadow: 0 4px 15px rgba(37,211,102,0.2);
 }
 
 .action-btn-email {
-    background: rgba(234,67,53,0.12);
-    border: 1px solid rgba(234,67,53,0.25);
-    color: #ea4335;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid var(--silver);
+    color: var(--white);
 }
 
 .action-btn-email:hover {
-    background: rgba(234,67,53,0.2);
-    border-color: #ea4335;
-    box-shadow: 0 4px 12px rgba(234,67,53,0.15);
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--bg);
+    box-shadow: 0 4px 15px rgba(255,215,0,0.2);
 }
 
-/* ============================================
-   LOGIN SECTION
-   ============================================ */
+
 
 .login-section {
     min-height: 100vh;
@@ -197,16 +218,30 @@ body {
     background: var(--bg);
     padding: 2rem;
     position: relative;
+    overflow: hidden;
 }
 
 .login-section::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: radial-gradient(circle at 20% 50%, rgba(0,212,255,0.05) 0%, transparent 50%);
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,215,0,0.05) 0%, transparent 60%);
+    animation: rotateBg 30s linear infinite;
+    pointer-events: none;
+}
+
+.login-section::after {
+    content: '';
+    position: absolute;
+    bottom: 10%;
+    right: 5%;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(255,215,0,0.05) 0%, transparent 70%);
+    animation: pulseGlow 8s ease-in-out infinite;
     pointer-events: none;
 }
 
@@ -222,12 +257,14 @@ body {
     backdrop-filter: blur(4px);
     position: relative;
     z-index: 1;
-    transition: var(--transition);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: cardFadeIn 0.6s ease-out;
 }
 
 .login-card:hover {
-    border-color: rgba(0,212,255,0.3);
+    border-color: rgba(255,215,0,0.3);
     box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+    transform: translateY(-5px);
 }
 
 .login-logo {
@@ -236,14 +273,16 @@ body {
     border-radius: 50%;
     object-fit: cover;
     margin-bottom: 1.5rem;
-    border: 2px solid var(--accent);
-    box-shadow: 0 0 20px rgba(0,212,255,0.15);
-    transition: var(--transition);
+    border: 2px solid var(--silver);
+    box-shadow: 0 0 20px rgba(255,255,255,0.1);
+    transition: all 0.3s ease;
+    animation: logoPulse 2s ease-in-out infinite;
 }
 
 .login-card:hover .login-logo {
-    border-color: var(--accent);
-    box-shadow: 0 0 25px rgba(0,212,255,0.25);
+    border-color: var(--gold);
+    box-shadow: 0 0 30px rgba(255,215,0,0.25);
+    transform: scale(1.02);
 }
 
 .login-card h2 {
@@ -277,7 +316,7 @@ body {
 }
 
 .input-group label i {
-    color: var(--accent);
+    color: var(--gold);
     margin-right: 0.5rem;
 }
 
@@ -289,14 +328,15 @@ body {
     padding: 1rem;
     border-radius: var(--radius);
     font-size: 0.95rem;
-    transition: var(--transition);
+    transition: all 0.3s ease;
 }
 
 .input-group input:focus {
     outline: none;
-    border-color: var(--accent);
-    background: rgba(255,255,255,0.1);
-    box-shadow: 0 0 0 3px rgba(0,212,255,0.1);
+    border-color: var(--gold);
+    background: rgba(255,215,0,0.05);
+    box-shadow: 0 0 0 3px rgba(255,215,0,0.1);
+    transform: translateX(5px);
 }
 
 .input-group input::placeholder {
@@ -312,11 +352,10 @@ body {
     font-size: 0.85rem;
     margin-top: 1rem;
     border-left: 3px solid #ff6b7d;
+    animation: shake 0.5s ease;
 }
 
-/* ============================================
-   DASHBOARD LAYOUT
-   ============================================ */
+
 
 .dashboard-container {
     display: none;
@@ -332,6 +371,7 @@ body {
     top: 0;
     z-index: 100;
     padding: 1rem 0;
+    animation: slideDown 0.5s ease-out;
 }
 
 .nav-inner {
@@ -359,6 +399,11 @@ body {
     height: 44px;
     object-fit: cover;
     border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover img {
+    transform: rotate(5deg) scale(1.05);
 }
 
 .nav-actions {
@@ -368,6 +413,7 @@ body {
 
 .dashboard-content {
     padding: 3rem 0;
+    animation: fadeInUp 0.6s ease-out;
 }
 
 .dashboard-header {
@@ -384,8 +430,9 @@ body {
 }
 
 .dashboard-header h1 i {
-    color: var(--accent);
+    color: var(--gold);
     margin-right: 0.5rem;
+    animation: iconPulse 2s ease-in-out infinite;
 }
 
 .dashboard-header p {
@@ -393,9 +440,7 @@ body {
     font-size: 1rem;
 }
 
-/* ============================================
-   STATS CARDS
-   ============================================ */
+
 
 .stats-grid {
     display: grid;
@@ -410,19 +455,42 @@ body {
     border-radius: var(--radius-lg);
     padding: 2rem;
     text-align: center;
-    transition: var(--transition);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,215,0,0.05), transparent);
+    transition: left 0.5s ease;
+}
+
+.stat-card:hover::before {
+    left: 100%;
 }
 
 .stat-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--accent);
-    box-shadow: var(--shadow);
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: var(--shadow-lg);
 }
 
 .stat-icon {
     font-size: 2rem;
-    color: var(--accent);
+    color: var(--silver);
     margin-bottom: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover .stat-icon {
+    transform: scale(1.1) rotate(5deg);
+    color: var(--gold);
 }
 
 .stat-number {
@@ -431,6 +499,11 @@ body {
     font-weight: 800;
     color: var(--white);
     margin-bottom: 0.3rem;
+    transition: color 0.3s ease;
+}
+
+.stat-card:hover .stat-number {
+    color: var(--gold);
 }
 
 .stat-label {
@@ -441,15 +514,19 @@ body {
     font-weight: 600;
 }
 
-/* ============================================
-   BOOKINGS SECTION
-   ============================================ */
+
 
 .bookings-section {
     background: var(--surface);
     border: 1px solid rgba(255,255,255,0.08);
     border-radius: var(--radius-lg);
     overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.bookings-section:hover {
+    border-color: rgba(255,215,0,0.2);
+    box-shadow: var(--shadow);
 }
 
 .section-header {
@@ -468,7 +545,12 @@ body {
 }
 
 .section-header h2 i {
-    color: var(--accent);
+    color: var(--gold);
+    transition: transform 0.3s ease;
+}
+
+.section-header:hover h2 i {
+    transform: rotate(360deg);
 }
 
 .integration-content {
@@ -478,8 +560,9 @@ body {
 
 .integration-icon {
     font-size: 3.5rem;
-    color: var(--accent);
+    color: var(--gold);
     margin-bottom: 1rem;
+    animation: float 3s ease-in-out infinite;
 }
 
 .integration-content h3 {
@@ -504,7 +587,13 @@ body {
     margin: 1.5rem auto;
     display: inline-block;
     text-align: left;
-    border-left: 3px solid var(--accent);
+    border-left: 3px solid var(--gold);
+    transition: all 0.3s ease;
+}
+
+.integration-details:hover {
+    background: rgba(255,215,0,0.05);
+    transform: translateX(5px);
 }
 
 .integration-details p {
@@ -513,43 +602,87 @@ body {
 }
 
 .integration-details strong {
-    color: var(--accent);
+    color: var(--gold);
 }
 
-/* ============================================
-   NOTIFICATION TOAST
-   ============================================ */
+
 
 .toast-notify {
     position: fixed;
     bottom: 25px;
     right: 25px;
     background: var(--surface);
-    border-left: 4px solid var(--accent);
+    border-left: 4px solid var(--gold);
     padding: 1rem 1.5rem;
     border-radius: var(--radius);
     box-shadow: var(--shadow-lg);
     color: var(--white);
     font-size: 0.85rem;
     z-index: 10000;
-    animation: slideUp 0.25s ease;
+    animation: slideInRight 0.3s ease;
     backdrop-filter: blur(10px);
 }
 
-@keyframes slideUp {
+
+
+@keyframes rotateBg {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes pulseGlow {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.1); }
+}
+
+@keyframes cardFadeIn {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes logoPulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(255,255,255,0.1); }
+    50% { box-shadow: 0 0 30px rgba(255,215,0,0.2); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+@keyframes slideDown {
+    0% { opacity: 0; transform: translateY(-100%); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes iconPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes slideInRight {
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateX(100%);
     }
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateX(0);
     }
 }
 
-/* ============================================
-   RESPONSIVE DESIGN - Button alignment fixes
-   ============================================ */
+
 
 @media (max-width: 768px) {
     .container {
@@ -565,7 +698,6 @@ body {
         align-items: flex-start;
     }
     
-    /* Stack buttons vertically on mobile but keep centered */
     .action-buttons {
         flex-direction: column;
         align-items: center;

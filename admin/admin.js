@@ -1,14 +1,11 @@
-/**
- * Grant Studios Admin Dashboard
- * Secure authentication | Formspree + WhatsApp integration
- */
+
 
 (function() {
     'use strict';
 
-    // ============================================
-    // CONFIGURATION
-    // ============================================
+    
+    
+    
     
     const ADMIN_PASSWORD = 'grant2026';
     const WHATSAPP_NUMBER = '2348133179030';
@@ -16,7 +13,7 @@
     const MAX_LOGIN_ATTEMPTS = 3;
     const LOCKOUT_TIME = 5 * 60 * 1000;
     
-    // DOM Elements
+    
     const loginSection = document.getElementById('loginSection');
     const dashboardContainer = document.getElementById('dashboardContainer');
     const loginForm = document.getElementById('adminLoginForm');
@@ -26,13 +23,13 @@
     const viewSiteBtn = document.getElementById('viewSiteBtn');
     const integrationStatusContainer = document.getElementById('integrationStatus');
     
-    // Security state
+    
     let loginAttempts = parseInt(localStorage.getItem('adminLoginAttempts') || '0');
     let lockoutUntil = parseInt(localStorage.getItem('adminLockoutUntil') || '0');
     
-    // ============================================
-    // HELPER FUNCTIONS
-    // ============================================
+    
+    
+    
     
     function showToast(message, isError = false) {
         const existingToast = document.querySelector('.toast-notify');
@@ -114,9 +111,9 @@
         sessionStorage.setItem('adminSessionStart', Date.now().toString());
     }
     
-    // ============================================
-    // DASHBOARD UI RENDERING
-    // ============================================
+    
+    
+    
     
     function renderDashboardContent() {
         if (!integrationStatusContainer) return;
@@ -165,9 +162,9 @@
         if (passwordInput) passwordInput.value = '';
     }
     
-    // ============================================
-    // EVENT HANDLERS
-    // ============================================
+    
+    
+    
     
     function handleLogin(e) {
         e.preventDefault();
@@ -216,9 +213,9 @@
        window.open('../index.html', '_blank');
     }
     
-    // ============================================
-    // SESSION MONITORING
-    // ============================================
+    
+    
+    
     
     function initSessionMonitoring() {
         setInterval(() => {
@@ -246,9 +243,9 @@
         });
     }
     
-    // ============================================
-    // INITIALIZATION
-    // ============================================
+    
+    
+    
     
     function init() {
         if (lockoutUntil && Date.now() >= lockoutUntil) {

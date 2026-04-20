@@ -1,10 +1,10 @@
-// Grant Studios - Professional Booking System with Formspree
+
 
 const WHATSAPP_NUMBER = '2348133179030';
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xeevzkrj';
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Smooth scroll for navigation links
+    
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
             const href = this.getAttribute('href');
@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Active nav link highlighting
+    
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-link');
 
@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Booking form handling - sends to Formspree only
+    
     const bookingForm = document.getElementById('bookingForm');
     if (bookingForm) {
         bookingForm.addEventListener('submit', async (e) => {
@@ -111,7 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Contact form handling - sends directly to Formspree email only
+    
     const contactForm = document.getElementById('contactForm');
     if (contactForm) {
         contactForm.addEventListener('submit', async (e) => {
@@ -167,7 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Set minimum date for booking
+    
     const dateInput = document.getElementById('date');
     if (dateInput) {
         const today = new Date();
@@ -177,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
         dateInput.setAttribute('min', minDate);
     }
 
-    // Scroll-triggered animations
+    
     const observerOptions = {
         threshold: 0.1,
         rootMargin: '0px 0px -50px 0px'

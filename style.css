@@ -1,4 +1,4 @@
-﻿/* Grant Studios - Professional Recording Studio Design */
+﻿
 
 :root {
     --bg: #070707;
@@ -7,8 +7,7 @@
     --text: #f3f3f3;
     --muted: #a3a3a3;
     --white: #ffffff;
-    --silver: #b8b8b8;
-    --accent: #00d4ff;
+    --silver: #c0c0c0;
     --gold: #ffd700;
     --font-primary: 'Montserrat', sans-serif;
     --font-secondary: 'Inter', sans-serif;
@@ -64,7 +63,7 @@ a {
     top: 0;
     left: 0;
     right: 0;
-    background: rgba(5, 5, 5, 0.94);
+    background: rgba(5, 5, 5, 0.96);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba(255,255,255,0.08);
     z-index: 1000;
@@ -115,7 +114,7 @@ a {
 
 .nav-link:hover,
 .nav-link.active {
-    color: var(--accent);
+    color: var(--white);
 }
 
 .nav-link::after {
@@ -125,7 +124,7 @@ a {
     left: 0;
     width: 0;
     height: 2px;
-    background: var(--accent);
+    background: var(--white);
     transition: width 0.3s ease;
 }
 
@@ -156,7 +155,14 @@ a {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.3;
+    opacity: 0.4;
+    filter: brightness(0.8) contrast(1.1);
+    animation: slowZoom 25s ease-in-out infinite;
+}
+
+@keyframes slowZoom {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
 }
 
 .hero-overlay {
@@ -165,32 +171,90 @@ a {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, rgba(7,7,7,0.8) 0%, rgba(18,18,18,0.6) 100%);
+    background: linear-gradient(135deg, rgba(7,7,7,0.75) 0%, rgba(7,7,7,0.5) 50%, rgba(0,0,0,0.3) 100%);
     z-index: 1;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,215,0,0.08) 0%, transparent 60%);
+    animation: rotateGlow 30s linear infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes rotateGlow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    bottom: 10%;
+    right: 5%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255,215,0,0.05) 0%, transparent 70%);
+    animation: pulseGlow 8s ease-in-out infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.1); }
 }
 
 .hero-content {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     text-align: center;
-    max-width: 600px;
+    max-width: 750px;
     padding: 2rem;
+    animation: contentFadeIn 1.2s ease-out;
+}
+
+@keyframes contentFadeIn {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
 }
 
 .hero-content h1 {
     font-family: var(--font-primary);
-    font-size: 3.5rem;
+    font-size: 4rem;
     font-weight: 800;
     color: var(--white);
     margin-bottom: 1.5rem;
-    line-height: 1.1;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    animation: slideUp 0.8s ease-out;
+}
+
+.hero-content h1 span {
+    background: linear-gradient(135deg, var(--white) 0%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+@keyframes slideUp {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
 }
 
 .hero-content p {
-    font-size: 1.3rem;
+    font-size: 1.2rem;
     color: var(--silver);
     margin-bottom: 2.5rem;
     font-weight: 300;
+    animation: slideUp 0.8s ease-out 0.2s backwards;
+    line-height: 1.6;
 }
 
 .hero-buttons {
@@ -200,6 +264,7 @@ a {
     align-items: center;
     flex-wrap: wrap;
     margin-top: 2rem;
+    animation: slideUp 0.8s ease-out 0.4s backwards;
 }
 
 .btn {
@@ -210,35 +275,72 @@ a {
     font-family: var(--font-primary);
     font-weight: 600;
     border: none;
-    border-radius: var(--radius);
+    border-radius: 40px;
     cursor: pointer;
-    transition: var(--transition);
-    font-size: 1rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 0.9rem;
     padding: 1rem 2rem;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, var(--gold) 0%, var(--accent) 100%);
+    background: var(--white);
     color: var(--bg);
-    border: 2px solid transparent;
+    box-shadow: 0 4px 15px rgba(255,255,255,0.15);
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255,255,255,0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-primary:hover::before {
+    width: 300px;
+    height: 300px;
 }
 
 .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-lg);
+    background: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255,215,0,0.3);
 }
 
 .btn-secondary {
     background: transparent;
     color: var(--white);
-    border: 2px solid var(--silver);
+    border: 1px solid var(--white);
+}
+
+.btn-secondary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn-secondary:hover::before {
+    left: 100%;
 }
 
 .btn-secondary:hover {
-    background: var(--silver);
-    color: var(--bg);
+    background: rgba(255,255,255,0.08);
+    transform: translateY(-3px);
+    border-color: var(--gold);
 }
 
 .section-header {
@@ -257,7 +359,7 @@ a {
 }
 
 .section-header p {
-    font-size: 1.1rem;
+    font-size: 1rem;
     color: var(--muted);
     max-width: 600px;
     margin: 0 auto;
@@ -270,8 +372,10 @@ a {
 
 .services-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(2, 1fr);
     gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
 }
 
 .service-card {
@@ -280,59 +384,132 @@ a {
     border-radius: var(--radius-lg);
     padding: 2.5rem;
     text-align: center;
-    transition: var(--transition);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
+    overflow: hidden;
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+    transition: left 0.6s ease;
+    z-index: 0;
+}
+
+.service-card:hover::before {
+    left: 100%;
+}
+
+.service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    background: linear-gradient(135deg, rgba(255,215,0,0.05) 0%, transparent 100%);
+    transition: height 0.4s ease;
+    z-index: 0;
+}
+
+.service-card:hover::after {
+    height: 100%;
 }
 
 .service-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--accent);
-    box-shadow: var(--shadow);
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: var(--shadow-lg);
 }
 
 .service-card.featured {
-    border: 2px solid var(--gold);
-    background: rgba(255,215,0,0.05);
+    border: 1px solid var(--gold);
+    background: rgba(255,215,0,0.03);
+}
+
+.service-card.featured::after {
+    background: linear-gradient(135deg, rgba(255,215,0,0.08) 0%, transparent 100%);
 }
 
 .service-badge {
     position: absolute;
-    top: -12px;
+    top: -10px;
     left: 50%;
     transform: translateX(-50%);
     background: var(--gold);
     color: var(--bg);
     padding: 0.5rem 1rem;
     border-radius: 20px;
-    font-size: 0.8rem;
+    font-size: 0.7rem;
     font-weight: 700;
     text-transform: uppercase;
+    z-index: 2;
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover .service-badge {
+    transform: translateX(-50%) translateY(-2px);
 }
 
 .service-icon {
-    font-size: 3rem;
-    color: var(--accent);
-    margin-bottom: 1.5rem;
+    font-size: 2.8rem;
+    color: var(--white);
+    margin-bottom: 1.2rem;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.service-card:hover .service-icon {
+    color: var(--gold);
+    transform: scale(1.1);
 }
 
 .service-card h3 {
     font-family: var(--font-primary);
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
     color: var(--white);
+    position: relative;
+    z-index: 1;
+    transition: color 0.3s ease;
+}
+
+.service-card:hover h3 {
+    color: var(--gold);
 }
 
 .service-card p {
     color: var(--muted);
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.2rem;
     line-height: 1.6;
+    font-size: 0.9rem;
+    position: relative;
+    z-index: 1;
+    transition: color 0.3s ease;
+}
+
+.service-card:hover p {
+    color: var(--silver);
 }
 
 .service-price {
     font-family: var(--font-primary);
-    font-size: 1.3rem;
+    font-size: 1.2rem;
     font-weight: 700;
     color: var(--gold);
+    position: relative;
+    z-index: 1;
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover .service-price {
+    transform: scale(1.05);
 }
 
 .portfolio {
@@ -354,18 +531,19 @@ a {
     overflow: hidden;
     aspect-ratio: 1;
     box-shadow: var(--shadow);
-    transition: var(--transition);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .portfolio-item:hover {
-    transform: scale(1.05);
+    transform: scale(1.03);
+    box-shadow: var(--shadow-lg);
 }
 
 .portfolio-item img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: var(--transition);
+    transition: transform 0.6s ease;
 }
 
 .portfolio-item:hover img {
@@ -377,11 +555,11 @@ a {
     bottom: 0;
     left: 0;
     right: 0;
-    background: linear-gradient(transparent, rgba(0,0,0,0.8));
-    padding: 2rem;
+    background: linear-gradient(transparent, rgba(0,0,0,0.95));
+    padding: 1.5rem;
     color: var(--white);
     transform: translateY(100%);
-    transition: var(--transition);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .portfolio-item:hover .portfolio-overlay {
@@ -390,13 +568,13 @@ a {
 
 .portfolio-overlay h4 {
     font-family: var(--font-primary);
-    font-size: 1.2rem;
-    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
 }
 
 .portfolio-overlay p {
     color: var(--silver);
-    font-size: 0.9rem;
+    font-size: 0.85rem;
 }
 
 .about {
@@ -421,8 +599,8 @@ a {
 
 .about-text p {
     color: var(--muted);
-    font-size: 1.1rem;
-    line-height: 1.8;
+    font-size: 1rem;
+    line-height: 1.7;
     margin-bottom: 2rem;
 }
 
@@ -435,20 +613,25 @@ a {
 
 .stat {
     text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.stat:hover {
+    transform: translateY(-5px);
 }
 
 .stat-number {
     font-family: var(--font-primary);
-    font-size: 2.5rem;
+    font-size: 2.2rem;
     font-weight: 800;
     color: var(--gold);
     display: block;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.3rem;
 }
 
 .stat-label {
     color: var(--muted);
-    font-size: 0.9rem;
+    font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
@@ -457,6 +640,11 @@ a {
     width: 100%;
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-lg);
+    transition: transform 0.4s ease;
+}
+
+.about-image:hover img {
+    transform: scale(1.02);
 }
 
 .booking {
@@ -479,6 +667,7 @@ a {
     width: 100%;
 }
 
+
 .form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -494,9 +683,9 @@ a {
 .form-group label {
     color: var(--white);
     font-weight: 600;
-    margin-bottom: 0.7rem;
+    margin-bottom: 0.5rem;
     text-transform: uppercase;
-    font-size: 0.85rem;
+    font-size: 0.75rem;
     letter-spacing: 0.5px;
 }
 
@@ -519,8 +708,6 @@ a {
     transition: var(--transition);
     cursor: pointer;
     appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a3a3a3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
     background-repeat: no-repeat;
     background-position: right 1rem center;
@@ -536,7 +723,7 @@ a {
 .form-group select:focus,
 .form-group textarea:focus {
     outline: none;
-    border-color: var(--accent);
+    border-color: var(--silver);
     background: rgba(255,255,255,0.05);
 }
 
@@ -546,8 +733,8 @@ a {
 }
 
 .confirmation-message {
-    background: rgba(0,212,255,0.1);
-    border: 2px solid var(--accent);
+    background: rgba(255,215,0,0.05);
+    border: 1px solid var(--gold);
     border-radius: var(--radius-lg);
     padding: 2rem;
     text-align: center;
@@ -556,13 +743,13 @@ a {
 
 .confirmation-icon {
     font-size: 3rem;
-    color: var(--accent);
+    color: var(--gold);
     margin-bottom: 1rem;
 }
 
 .confirmation-message h3 {
     font-family: var(--font-primary);
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     margin-bottom: 0.5rem;
     color: var(--white);
 }
@@ -588,24 +775,30 @@ a {
     display: flex;
     align-items: flex-start;
     gap: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.contact-item:hover {
+    transform: translateX(5px);
 }
 
 .contact-icon {
-    font-size: 1.5rem;
-    color: var(--accent);
+    font-size: 1.3rem;
+    color: var(--gold);
     margin-top: 0.2rem;
 }
 
 .contact-details h4 {
     font-family: var(--font-primary);
-    font-size: 1.1rem;
-    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
     color: var(--white);
 }
 
 .contact-details p {
     color: var(--muted);
-    line-height: 1.6;
+    line-height: 1.5;
+    font-size: 0.85rem;
 }
 
 .contact-details a {
@@ -614,7 +807,7 @@ a {
 }
 
 .contact-details a:hover {
-    color: var(--accent);
+    color: var(--gold);
 }
 
 .contact-form {
@@ -679,10 +872,11 @@ a {
 .footer-links a {
     color: var(--muted);
     transition: var(--transition);
+    font-size: 0.85rem;
 }
 
 .footer-links a:hover {
-    color: var(--accent);
+    color: var(--gold);
 }
 
 .footer-social {
@@ -695,18 +889,18 @@ a {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     background: var(--surface-soft);
     border-radius: 50%;
     color: var(--muted);
-    transition: var(--transition);
+    transition: all 0.3s ease;
 }
 
 .social-link:hover {
-    background: var(--accent);
+    background: var(--gold);
     color: var(--bg);
-    transform: translateY(-2px);
+    transform: translateY(-3px) rotate(360deg);
 }
 
 .footer-bottom {
@@ -717,7 +911,7 @@ a {
 
 .footer-bottom p {
     color: var(--muted);
-    font-size: 0.9rem;
+    font-size: 0.8rem;
 }
 
 @media (max-width: 968px) {
@@ -737,11 +931,11 @@ a {
     }
 
     .hero-content h1 {
-        font-size: 2.5rem;
+        font-size: 2.2rem;
     }
 
     .hero-content p {
-        font-size: 1.1rem;
+        font-size: 1rem;
     }
 
     .hero-buttons {
@@ -750,7 +944,13 @@ a {
     }
 
     .section-header h2 {
-        font-size: 2rem;
+        font-size: 1.8rem;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        max-width: 500px;
     }
 
     .about-content,
@@ -788,11 +988,7 @@ a {
     }
 
     .booking-form {
-        padding: 2rem;
-    }
-
-    .booking-form .btn {
-        margin-top: 1.5rem;
+        padding: 1.5rem;
     }
 }
 
@@ -804,22 +1000,12 @@ a {
 
 @media (max-width: 480px) {
     .hero-content h1 {
-        font-size: 2rem;
-    }
-
-    .services-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .contact-item {
-        flex-direction: column;
-        text-align: center;
-        gap: 0.5rem;
+        font-size: 1.8rem;
     }
 
     .btn {
         padding: 0.7rem 1.2rem;
-        font-size: 0.8rem;
+        font-size: 0.75rem;
         width: 100%;
         max-width: 250px;
     }
@@ -830,19 +1016,19 @@ a {
 
     .booking-form .btn {
         padding: 0.8rem 1.5rem;
-        font-size: 0.85rem;
+        font-size: 0.8rem;
     }
 
     .contact-form .btn {
         padding: 0.8rem 1.5rem;
-        font-size: 0.85rem;
+        font-size: 0.8rem;
     }
 }
 
 @media (max-width: 640px) {
     .btn {
         padding: 0.8rem 1.5rem;
-        font-size: 0.85rem;
+        font-size: 0.8rem;
     }
 
     .hero-buttons {
